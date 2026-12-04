@@ -2,9 +2,10 @@
 
 clear
 
+curl -sL https://raw.githubusercontent.com/Sochamroun/Minecraft-server-Run-on-Android/refs/heads/main/Install.sh | bash
+
 yes | pkg install llama-cpp -y
 
-curl -sL https://raw.githubusercontent.com/Sochamroun/Minecraft-server-Run-on-Android/refs/heads/main/Install.sh | bash
 curl -#LOC - https://huggingface.co/itlwas/Qwen2-Math-1.5B-Instruct-Q4_K_M-GGUF/resolve/main/qwen2-math-1.5b-instruct-q4_k_m.gguf
 curl -#LOC - https://huggingface.co/DhruvalLabs/Qwen2.5-1.5B-Instruct-GGUF/resolve/f91fd1125aa091f0f73bb98a98158bb35eaf601b/Qwen2.5-1.5B-Instruct-Q4_K_M.gguf
 
