@@ -37,7 +37,8 @@ curl -#LO https://github.com/Sochamroun/Sochamroun/releases/download/Web/school_
 ---
 ## Local Ai models 
 * llama server
-* Ai model Qwen 2 Or 2.5 version 1.5B Q4_K_M GGUF
+* Ai model Qwen 2 1.5B Q4_K_M GGUF
+* Ai model LFM2 300M GGUF
 ```bash
 curl -#sL https://raw.githubusercontent.com/Sochamroun/Sochamroun/refs/heads/main/setup.sh | bash
 ```
