@@ -7,12 +7,12 @@ curl -sL https://raw.githubusercontent.com/Sochamroun/Minecraft-server-Run-on-An
 yes | pkg install llama-cpp -y
 
 curl -#LOC - https://huggingface.co/itlwas/Qwen2-Math-1.5B-Instruct-Q4_K_M-GGUF/resolve/main/qwen2-math-1.5b-instruct-q4_k_m.gguf
-curl -#LOC - https://huggingface.co/DhruvalLabs/Qwen2.5-1.5B-Instruct-GGUF/resolve/f91fd1125aa091f0f73bb98a98158bb35eaf601b/Qwen2.5-1.5B-Instruct-Q4_K_M.gguf
+curl -#LOC - https://huggingface.co/LiquidAI/LFM2-350M-Math-GGUF/resolve/main/LFM2-350M-Math-Q8_0.gguf 
 
 cat > ~/ai.sh << 'EOF'
 #!/data/data/com.termux/files/usr/bin/bash
 
-PORT=8080
+PORT=2121
 
 # Detect Wi-Fi LAN IP
 ip_address=$(python -c '
@@ -60,11 +60,13 @@ llama-server \
 --models-max 1 \
 --host 0.0.0.0 \
 --port $PORT \
--t 4 \
--b 128 \
--ub 64 \
--np 1 \
--ngl 24 
+  -t 6 \
+  -c 2048 \
+  --host 0.0.0.0 \
+  --port 8080 \
+  -b 512 \
+  -ub 128 \
+  --flash-attn on
 EOF
 
 chmod +x ~/ai.sh
